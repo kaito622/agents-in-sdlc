@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
 import { z } from 'astro:schema';
+import { buildDocsLoaderPattern } from './lib/site-logic.js';
 
 // We use Astro's `glob()` loader directly (instead of Starlight's `docsLoader()`)
 // so we can exclude underscore-prefixed *directories* like `_images/`. Starlight's
@@ -18,7 +19,7 @@ export const collections = {
   docs: defineCollection({
     loader: glob({
       base: '../docs',
-      pattern: ['**/*.{md,mdx}', '!**/_*/**', '!**/_*'],
+      pattern: buildDocsLoaderPattern(),
     }),
     schema: docsSchema({
       extend: z.object({
